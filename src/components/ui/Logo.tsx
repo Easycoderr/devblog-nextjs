@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 function Logo({ width }: { width: number }) {
-  const height = Math.round((width * 127) / 384);
+  const height = Math.round(width / 3);
 
   return (
     <>
@@ -9,7 +9,8 @@ function Logo({ width }: { width: number }) {
         src="/images/logo-light-mode.webp"
         width={width}
         height={height}
-        alt="devBlog logo"
+        style={{ height: "auto" }}
+        alt="DevBlog logo"
         quality={50}
         className="dark:hidden block"
         priority
@@ -18,7 +19,8 @@ function Logo({ width }: { width: number }) {
         src="/images/logo-dark-mode.webp"
         width={width}
         height={height}
-        alt="devBlog logo"
+        style={{ height: "auto" }}
+        alt="DevBlog logo"
         quality={50}
         className="dark:block hidden"
         priority
