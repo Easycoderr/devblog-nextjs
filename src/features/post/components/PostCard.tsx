@@ -40,6 +40,7 @@ export type PostCardProps = {
   post: PostCardPostData;
   user: UserType | null;
 };
+
 function PostCard({ post, user, isLcp }: PostCardProps & { isLcp: boolean }) {
   const { readTime, title, createdAt, authorId } = post;
   const description = post.description.slice(0, 80);
@@ -66,7 +67,16 @@ function PostCard({ post, user, isLcp }: PostCardProps & { isLcp: boolean }) {
           </span>
         </div>
       </div>
-      <PostCardFooter post={post} user={user} />
+      <PostCardFooter
+        postId={post.id}
+        slug={post.slug}
+        title={post.title}
+        description={post.description}
+        isLiked={post.likes.length > 0}
+        totalLikes={post._count.likes || 0}
+        totalShares={post._count.shares || 0}
+        userId={user?.id}
+      />
     </div>
   );
 }

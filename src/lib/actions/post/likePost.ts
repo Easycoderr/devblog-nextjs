@@ -1,19 +1,28 @@
 "use server";
 import getCurrentUser from "@/lib/getUser";
 import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
 import createNotification from "../notification/createNotification";
-
-export async function likePost(
-  postId: string,
-): Promise<{ success: boolean; message: string }> {
+type LikePostResult =
+  | {
+      success: true;
+      isLiked: boolean;
+      totalLikes: number;
+    }
+  | {
+      success: false;
+      message: string;
+    };
+export async function likePost(postId: string): Promise<LikePostResult> {
   const currUser = await getCurrentUser();
-  if (!currUser) throw new Error("Unauthorized");
+
+  if (!currUser) {
+    return { success: false, message: "Unauthorized" };
+  }
   const userId = currUser.id;
   const post = await prisma.post.findUnique({
     where: { id: postId },
     include: {
-      likes: { where: { userId } },
+      likes: { where: { userId }, select: { id: true } },
     },
   });
 
@@ -28,12 +37,21 @@ export async function likePost(
       data: { userId, postId },
     });
 
-    await createNotification("LIKE", post.id);
+    try {
+      await createNotification("LIKE", post.id);
+    } catch (error) {
+      console.error("Like notification failed:", error);
+    }
   }
 
-  revalidatePath("/");
-  revalidatePath("/blogs");
-  revalidatePath(`/blogs/${post.slug}`);
+  const [userLikeCount, totalLikes] = await Promise.all([
+    prisma.like.count({ where: { postId, userId } }),
+    prisma.like.count({ where: { postId } }),
+  ]);
 
-  return { success: true, message: "Post liked successfully" };
+  return {
+    success: true,
+    isLiked: userLikeCount > 0,
+    totalLikes,
+  };
 }

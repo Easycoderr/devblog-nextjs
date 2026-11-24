@@ -5,20 +5,34 @@ import ShareButton from "./ShareButton";
 import LikeButton from "./LikeButton";
 import { PostCardPostData } from "./PostCard";
 import { UserType } from "@/types/userType";
+import { memo } from "react";
 
 type PostCardFooterProps = {
-  post: PostCardPostData;
-  user: UserType;
+  postId: string;
+  slug: string;
+  title: string;
+  description: string;
+  isLiked: boolean;
+  totalLikes: number;
+  totalShares: number;
+  userId?: string | null;
 };
-function PostCardFooter({ post, user }: PostCardFooterProps) {
-  const isLiked = post.likes.length > 0;
-  const totalLikes = post._count.likes || 0;
-  const totalShares = post._count.shares || 0;
+function PostCardFooter({
+  postId,
+  slug,
+  title,
+  description,
+  isLiked,
+  totalLikes,
+  totalShares,
+  userId,
+}: PostCardFooterProps) {
+  console.count("FOOTER-REANDRNG");
   return (
     <div className="text-sm mt-auto px-3 pb-3">
       <div className="flex justify-between">
         <Link
-          href={`/blogs/${post.slug}`}
+          href={`/blogs/${slug}`}
           className="group font-mono flex text-md items-center gap-0.5 text-foreground transition-all duration-200 font-semibold hover:-translate-y-0.5 tracking-wider hover:text-primary"
         >
           Read Article{" "}
@@ -27,17 +41,17 @@ function PostCardFooter({ post, user }: PostCardFooterProps) {
         {/* like and share */}
         <div className="flex gap-3 items-center place-content-center text-sm">
           <ShareButton
-            postId={post.id}
+            postId={postId}
             totalShares={totalShares}
-            slug={post.slug}
-            title={post.title}
-            text={post.description}
+            slug={slug}
+            title={title}
+            text={description}
           />
           <LikeButton
-            userId={user?.id}
+            userId={userId}
             isLiked={isLiked}
             totalLikes={totalLikes}
-            postId={post.id}
+            postId={postId}
           />
         </div>
       </div>
@@ -45,4 +59,4 @@ function PostCardFooter({ post, user }: PostCardFooterProps) {
   );
 }
 
-export default PostCardFooter;
+export default memo(PostCardFooter);
