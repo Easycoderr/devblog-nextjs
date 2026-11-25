@@ -1,24 +1,21 @@
 "use server";
+import { auth } from "@/auth";
 import getCurrentUser from "@/lib/getUser";
 import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
 
-type SavePostTypes = {
-  id: string;
-  slug: string;
-};
+type SavePostResponse =
+  | { error: boolean; isSaved: boolean }
+  | { error: boolean; message: string; isSaved: boolean };
 
-export async function savePost(post: SavePostTypes): Promise<void> {
-  const { id: postId, slug } = post;
-  const user = await getCurrentUser();
-  if (!user) throw new Error("Unauthorized");
-  const userId = user.id;
-
-  const existing = await prisma.savedPost.findUnique({
-    where: { userId_postId: { userId, postId } },
-  });
-
+export async function savePost(postId: string): Promise<SavePostResponse> {
+  const session = await auth();
+  const userId = session?.user.id;
+  if (!userId) throw new Error("Unauthorized");
   try {
+    const existing = await prisma.savedPost.findUnique({
+      where: { userId_postId: { userId, postId } },
+    });
+    const isSaved = !existing;
     if (existing) {
       await prisma.savedPost.delete({
         where: { userId_postId: { userId, postId } },
@@ -31,10 +28,13 @@ export async function savePost(post: SavePostTypes): Promise<void> {
         },
       });
     }
-    revalidatePath("/blogs");
-    revalidatePath(`/blogs/${slug}`);
-    revalidatePath(`/u`);
+
+    return {
+      isSaved,
+      error: false,
+    };
   } catch (error) {
     console.error("Save post record failed:", error);
+    return { isSaved: false, error: true, message: "Save post record failed" };
   }
 }

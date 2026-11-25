@@ -12,12 +12,11 @@ import {
 import { EllipsisVertical } from "lucide-react";
 import Link from "next/link";
 import DeleteAlertDialog from "./DeleteAlertDialog";
-// import { savePost } from "@/lib/actions/post";
 import { toast } from "sonner";
-import { useTransition } from "react";
+import { useEffect, useOptimistic, useState, useTransition } from "react";
 import ConfirmDeletePostAction from "./ConfirmDeletePostAction";
 import { savePost } from "@/lib/actions/post/savePost";
-import { PostCardProps } from "./PostCard";
+
 type PostActionsProps = {
   id: string;
   slug: string;
@@ -38,12 +37,40 @@ function PostActions({
   slug,
   style,
 }: PostActionsProps) {
+  const [confirmed, setConfirmed] = useState<{ isSaved: boolean }>({
+    isSaved: savedPosts.length > 0 && true,
+  });
   const [isPending, startTransition] = useTransition();
-
+  const [optimistic, setOptimistic] = useOptimistic(
+    confirmed,
+    (current, nextIsSaved: boolean) => ({ isSaved: nextIsSaved }),
+  );
+  const isSavedFromProps = savedPosts.length > 0;
+  useEffect(() => {
+    setConfirmed({ isSaved: isSavedFromProps });
+  }, [isSavedFromProps]);
   function handleSavePost() {
-    if (!userId) toast.info(`Sign in to save ${title} post.`);
+    if (!userId) {
+      toast.info(`Sign in to save ${title} post.`);
+      return;
+    }
+    const isSaved = !optimistic.isSaved;
     startTransition(async () => {
-      await savePost({ id, slug });
+      setOptimistic(isSaved);
+      try {
+        const response = await savePost(id);
+
+        if (response.error) {
+          toast.error("Something went wrong!");
+          return;
+        }
+        startTransition(() => {
+          setConfirmed({ isSaved: response.isSaved });
+        });
+      } catch (error) {
+        console.error("Save post failed:", error);
+        toast.error("Something went wrong!");
+      }
     });
   }
   return (
@@ -68,13 +95,7 @@ function PostActions({
             onSelect={(e) => e.preventDefault()}
           >
             <button onClick={handleSavePost} className="w-full">
-              {!userId
-                ? "Save"
-                : isPending
-                  ? "Updating..."
-                  : savedPosts?.length !== 0
-                    ? "Unsave"
-                    : "Save"}
+              {optimistic.isSaved ? "Unsave" : "Save"}
             </button>
           </DropdownMenuItem>
         </DropdownMenuGroup>
