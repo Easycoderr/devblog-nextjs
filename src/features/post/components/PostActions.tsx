@@ -18,14 +18,30 @@ import { useTransition } from "react";
 import ConfirmDeletePostAction from "./ConfirmDeletePostAction";
 import { savePost } from "@/lib/actions/post/savePost";
 import { PostCardProps } from "./PostCard";
-type PostActionsProps = PostCardProps & { style?: boolean };
-function PostActions({ user, post, style }: PostActionsProps) {
+type PostActionsProps = {
+  id: string;
+  slug: string;
+  title: string;
+  authorId: string;
+  userId?: string;
+  savedPosts: {
+    id: string;
+  }[];
+  style?: boolean;
+};
+function PostActions({
+  userId,
+  savedPosts,
+  title,
+  authorId,
+  id,
+  slug,
+  style,
+}: PostActionsProps) {
   const [isPending, startTransition] = useTransition();
-  const { savedPosts } = post;
-  function handleSavePost() {
-    const { id, slug } = post;
 
-    if (!user?.id) toast.info(`Sign in to save ${post.title} post.`);
+  function handleSavePost() {
+    if (!userId) toast.info(`Sign in to save ${title} post.`);
     startTransition(async () => {
       await savePost({ id, slug });
     });
@@ -47,12 +63,12 @@ function PostActions({ user, post, style }: PostActionsProps) {
         <DropdownMenuGroup>
           <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuItem
-            disabled={!user || isPending}
+            disabled={!userId || isPending}
             asChild
             onSelect={(e) => e.preventDefault()}
           >
             <button onClick={handleSavePost} className="w-full">
-              {!user
+              {!userId
                 ? "Save"
                 : isPending
                   ? "Updating..."
@@ -64,25 +80,22 @@ function PostActions({ user, post, style }: PostActionsProps) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {/* Display edit/delete options only if the current user is the author */}
-        {user?.id === post.authorId && (
+        {userId === authorId && (
           <div>
             {/* edit */}
             <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
-              <Link
-                href={`/blogs/edit/${post.id}`}
-                className="flex gap-1 w-full"
-              >
+              <Link href={`/blogs/edit/${id}`} className="flex gap-1 w-full">
                 Edit
               </Link>
             </DropdownMenuItem>
             {/* delete */}
             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               <DeleteAlertDialog
-                title={post?.title}
+                title={title}
                 message="Are you sure? This will permanently delete this post. This action
             cannot be undone"
               >
-                <ConfirmDeletePostAction title={post.title} id={post.id} />
+                <ConfirmDeletePostAction title={title} id={id} />
               </DeleteAlertDialog>
             </DropdownMenuItem>
           </div>

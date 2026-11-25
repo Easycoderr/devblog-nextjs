@@ -33,7 +33,15 @@ async function PostDetailsHeader({ user, post }: PostDetailsHeaderProps) {
           />
         </div>
         <div className="flex gap-2">
-          <PostActions post={post} user={user} style={true} />
+          <PostActions
+            id={post.id}
+            slug={post.slug}
+            title={post.title}
+            authorId={post.authorId}
+            savedPosts={post.savedPosts}
+            userId={user?.id}
+            style={true}
+          />
         </div>
       </div>
     </div>

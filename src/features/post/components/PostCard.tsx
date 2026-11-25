@@ -46,7 +46,18 @@ function PostCard({ post, user, isLcp }: PostCardProps & { isLcp: boolean }) {
   const description = post.description.slice(0, 80);
   return (
     <div className="group relative grid grid-rows-[auto_auto_1fr_auto_auto] overflow-hidden transition-all duration-all flex-col gap-2 bg-card shadow hover:shadow-lg rounded-lg">
-      <PostCardHeader post={post} user={user} isLcp={isLcp} />
+      <PostCardHeader
+        id={post.id}
+        slug={post.slug}
+        title={post.title}
+        authorId={post.authorId}
+        category={post.category}
+        imageUrl={post.imageUrl}
+        _count={post._count}
+        savedPosts={post.savedPosts}
+        userId={user?.id}
+        isLcp={isLcp}
+      />
 
       {/* title */}
       <h3 className="text-xl text-foreground mb-1 tracking-tight font-semibold px-3">

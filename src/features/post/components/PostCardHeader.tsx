@@ -5,12 +5,35 @@ import { Eye } from "lucide-react";
 import type { UserType } from "@/types/userType";
 import type { PostCardPostData } from "./PostCard";
 type PostCardHeaderProps = {
-  user: UserType;
-  post: PostCardPostData;
+  id: string;
+  slug: string;
+  title: string;
+  authorId: string;
+  category: string;
+  imageUrl: string;
+  savedPosts: {
+    id: string;
+  }[];
+  _count: {
+    viewLog: number;
+    likes?: number;
+    shares: number;
+  };
+  userId?: string;
   isLcp: boolean;
 };
-function PostCardHeader({ post, user, isLcp }: PostCardHeaderProps) {
-  const { category, title, imageUrl, _count } = post;
+function PostCardHeader({
+  id,
+  slug,
+  title,
+  authorId,
+  category,
+  imageUrl,
+  _count,
+  savedPosts,
+  userId,
+  isLcp,
+}: PostCardHeaderProps) {
   const categoryColor = categoryColorPicker(category);
   return (
     <>
@@ -37,7 +60,14 @@ function PostCardHeader({ post, user, isLcp }: PostCardHeaderProps) {
       </div>
       {/* post actions */}
       <div className="absolute top-0 right-0">
-        <PostActions user={user} post={post} />
+        <PostActions
+          id={id}
+          slug={slug}
+          title={title}
+          authorId={authorId}
+          savedPosts={savedPosts}
+          userId={userId}
+        />
       </div>
     </>
   );
