@@ -27,7 +27,6 @@ function PostCardFooter({
   totalShares,
   userId,
 }: PostCardFooterProps) {
-  console.count("FOOTER-REANDRNG");
   return (
     <div className="text-sm mt-auto px-3 pb-3">
       <div className="flex justify-between">

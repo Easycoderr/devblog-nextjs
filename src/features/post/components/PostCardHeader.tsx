@@ -2,11 +2,10 @@ import Image from "next/image";
 import PostActions from "./PostActions";
 import categoryColorPicker from "@/lib/utils/categoryColorPicker";
 import { Eye } from "lucide-react";
-import type { UserType } from "@/types/userType";
-import type { PostCardPostData } from "./PostCard";
+
 type PostCardHeaderProps = {
   id: string;
-  slug: string;
+
   title: string;
   authorId: string;
   category: string;
@@ -24,7 +23,7 @@ type PostCardHeaderProps = {
 };
 function PostCardHeader({
   id,
-  slug,
+
   title,
   authorId,
   category,
@@ -62,7 +61,6 @@ function PostCardHeader({
       <div className="absolute top-0 right-0">
         <PostActions
           id={id}
-          slug={slug}
           title={title}
           authorId={authorId}
           savedPosts={savedPosts}

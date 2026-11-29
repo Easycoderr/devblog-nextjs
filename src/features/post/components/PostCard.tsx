@@ -48,7 +48,6 @@ function PostCard({ post, user, isLcp }: PostCardProps & { isLcp: boolean }) {
     <div className="group relative grid grid-rows-[auto_auto_1fr_auto_auto] overflow-hidden transition-all duration-all flex-col gap-2 bg-card shadow hover:shadow-lg rounded-lg">
       <PostCardHeader
         id={post.id}
-        slug={post.slug}
         title={post.title}
         authorId={post.authorId}
         category={post.category}

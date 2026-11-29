@@ -35,7 +35,6 @@ async function PostDetailsHeader({ user, post }: PostDetailsHeaderProps) {
         <div className="flex gap-2">
           <PostActions
             id={post.id}
-            slug={post.slug}
             title={post.title}
             authorId={post.authorId}
             savedPosts={post.savedPosts}

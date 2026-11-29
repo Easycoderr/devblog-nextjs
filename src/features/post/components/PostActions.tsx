@@ -19,7 +19,6 @@ import { savePost } from "@/lib/actions/post/savePost";
 
 type PostActionsProps = {
   id: string;
-  slug: string;
   title: string;
   authorId: string;
   userId?: string;
@@ -34,11 +33,10 @@ function PostActions({
   title,
   authorId,
   id,
-  slug,
   style,
 }: PostActionsProps) {
   const [confirmed, setConfirmed] = useState<{ isSaved: boolean }>({
-    isSaved: savedPosts.length > 0 && true,
+    isSaved: savedPosts.length > 0,
   });
   const [isPending, startTransition] = useTransition();
   const [optimistic, setOptimistic] = useOptimistic(
