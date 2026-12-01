@@ -2,7 +2,7 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { ta } from "zod/v4/locales";
+
 type getNotificationsCommentContentProps = {
   filter?: "all" | "read" | "unread";
   sort?: "oldest" | "newest";

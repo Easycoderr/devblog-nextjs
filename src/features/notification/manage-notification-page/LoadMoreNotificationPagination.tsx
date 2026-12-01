@@ -23,14 +23,14 @@ function LoadMoreNotificationPagination({
     const extraValue = length < MAX_GROUP_SIZE ? length : MAX_GROUP_SIZE;
     setVisibleCount((value) => value + extraValue);
   }
-  function handleShowLess() {
-    const length = visibleCount - MAX_GROUP_SIZE;
-    const extraValue = length < MAX_GROUP_SIZE ? length : MAX_GROUP_SIZE;
-    setVisibleCount((value) => value - extraValue);
-  }
+  // function handleShowLess() {
+  //   const length = visibleCount - MAX_GROUP_SIZE;
+  //   const extraValue = length < MAX_GROUP_SIZE ? length : MAX_GROUP_SIZE;
+  //   setVisibleCount((value) => value - extraValue);
+  // }
   return (
-    <div className="flex mt-10 w-full">
-      {visibleCount > MAX_GROUP_SIZE && (
+    <div className="flex mt-10 gap-20 w-full">
+      {/* {visibleCount > MAX_GROUP_SIZE && (
         <Button
           type="button"
           onClick={handleShowLess}
@@ -39,7 +39,7 @@ function LoadMoreNotificationPagination({
         >
           Show less...
         </Button>
-      )}
+      )} */}
       {notificationLength > visibleCount && (
         <Button
           type="button"
@@ -47,7 +47,7 @@ function LoadMoreNotificationPagination({
           variant="default"
           className="mx-auto cursor-pointer hover:bg-primary/75!"
         >
-          Show more...
+          Load more notification...
         </Button>
       )}
     </div>

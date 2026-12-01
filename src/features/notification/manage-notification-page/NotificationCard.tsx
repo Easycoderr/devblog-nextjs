@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-
 import NotificationContent from "../popover/NotificationContent";
 import { Notification } from "@/app/notifications/page";
 import dateCalculation from "@/lib/utils/dateCalculation";
