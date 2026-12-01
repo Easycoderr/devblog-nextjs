@@ -8,14 +8,21 @@ export type CommentData = Prisma.CommentGetPayload<{
   };
 }> & { replies: CommentData[] };
 
-type CommentList = {
+type CommentListProps = {
   comments: CommentData[];
-  post: PostData;
+  authorId: string;
+  postId: string;
   userId?: string;
 };
-function CommentList({ comments, post, userId }: CommentList) {
+function CommentList({ comments, authorId, postId, userId }: CommentListProps) {
   return comments.map((comment) => (
-    <Comment key={comment.id} post={post} userId={userId} comment={comment} />
+    <Comment
+      key={comment.id}
+      postId={postId}
+      authorId={authorId}
+      userId={userId}
+      comment={comment}
+    />
   ));
 }
 

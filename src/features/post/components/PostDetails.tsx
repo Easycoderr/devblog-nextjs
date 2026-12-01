@@ -25,7 +25,6 @@ export type PostDetailsData = Prisma.PostGetPayload<{
   };
 }>;
 async function PostDetails({ post }: { post: PostDetailsData }) {
-  const comments = await getComments(post.id);
   const {
     title,
     description,
@@ -93,7 +92,7 @@ async function PostDetails({ post }: { post: PostDetailsData }) {
         <TiptapArticleRenderer content={JSON.parse(content)} />
       </article>
       {/* comments */}
-      <CommentSection post={post} comments={comments} />
+      <CommentSection authorId={authorId} postId={post.id} />
     </div>
   );
 }

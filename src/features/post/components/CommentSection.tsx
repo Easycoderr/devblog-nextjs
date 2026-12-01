@@ -5,25 +5,21 @@ import listToTree from "@/lib/utils/listToTree";
 import Link from "next/link";
 import { ArrowRightToLine } from "lucide-react";
 import PostCommentListSkeleton from "./skeletons/PostCommentSkeleton";
-import CommentList, { CommentData } from "./CommentList";
+import CommentList from "./CommentList";
 import { Suspense } from "react";
 
 import type { PostData } from "@/types/postTypes";
-import { Comment, Prisma } from "@prisma/client";
 
-async function CommentSection({
-  post,
-  comments,
-}: {
-  post: PostData;
-  comments: Prisma.CommentGetPayload<{
-    include: {
-      user: true;
-    };
-  }>[];
-}) {
-  const user = await getCurrentUser();
-  const userId = user?.id;
+import { getComments } from "@/lib/actions/post/comment/getComments";
+import { auth } from "@/auth";
+type CommentSectionProps = {
+  authorId: string;
+  postId: string;
+};
+async function CommentSection({ authorId, postId }: CommentSectionProps) {
+  const session = await auth();
+  const comments = await getComments(postId);
+  const userId = session?.user.id;
   const listOfComments = listToTree(comments);
   return (
     <div className="col-span-2 mt-8 space-y-4">
@@ -55,14 +51,15 @@ async function CommentSection({
           <Suspense fallback={<PostCommentListSkeleton />}>
             <CommentList
               comments={listOfComments}
-              post={post}
+              authorId={authorId}
+              postId={postId}
               userId={userId}
             />
           </Suspense>
         )}
       </div>
       {userId ? (
-        <AddCommentForm postId={post?.id} />
+        <AddCommentForm postId={postId} />
       ) : (
         <p className="text-foreground  rounded-lg flex items-center gap-2">
           Sign in to add a comment.{" "}

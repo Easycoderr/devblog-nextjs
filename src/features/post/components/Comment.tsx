@@ -13,7 +13,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 type CommentProps = {
   comment: CommentData;
-  post: PostData;
+  authorId: string;
+  postId: string;
   userId?: string;
   // replyedUser:
   replayedUserId?: string;
@@ -28,9 +29,9 @@ type NameProps = {
 };
 function Comment({
   comment,
-  post,
+  authorId,
+  postId,
   userId,
-  // replyedUser,
   replayedUserId,
   depth = 0,
 }: CommentProps) {
@@ -91,7 +92,7 @@ function Comment({
               avatar={user.avatar}
               name={user.name!}
               userName={user.userName}
-              isOwner={commentUserId === post.authorId}
+              isOwner={commentUserId === authorId}
             />
 
             <span className="text-gray-300 hidden sm:inline">-</span>
@@ -169,7 +170,7 @@ function Comment({
         {openReplyField && (
           <AddCommentForm
             commentId={id}
-            postId={post?.id}
+            postId={postId}
             parentId={id}
             openReplyField={openReplyField}
             setOpenReplyField={setOpenReplyField}
@@ -191,7 +192,8 @@ function Comment({
                 comment={reply}
                 replayedUserId={commentUserId}
                 userId={userId}
-                post={post}
+                authorId={authorId}
+                postId={postId}
                 depth={depth + 1}
               />
             ))}
